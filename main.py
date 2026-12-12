@@ -25,6 +25,8 @@ LINE = (
 # whitespace, one line, English, no links, no lists.
 assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
 assert LINE.strip(), "line must not be only whitespace"
+assert LINE == LINE.strip(), "line must hold no leading or trailing whitespace"
+assert LINE.endswith("."), "line must end as a complete sentence"
 assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
 assert all(ord(ch) >= 32 for ch in LINE), (
     "line must hold no control characters"
@@ -46,7 +48,7 @@ def main() -> None:
     with open(path, "r", encoding="utf-8") as f:
         written = f.read()
     assert written == LINE, "entry.txt does not match the line"
-    print(f"{len(LINE)} chars: {LINE}")
+    print(f"{len(LINE)} chars, {len(LINE.encode('utf-8'))} bytes: {LINE}")
 
 
 if __name__ == "__main__":
